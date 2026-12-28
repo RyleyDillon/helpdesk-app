@@ -1,0 +1,19 @@
+<!doctype html>
+<title>Log in</title>
+<h1>Log in</h1>
+
+<!-- show any success or error messages -->
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<!-- login form, sent back to the same page -->
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{csrf_token() }}">
+    <p><label>Email <input type="email" name="email" required></label></p>
+    <p><label>Password <input type="password" name="password" required></label></p>
+    <button type="submit">log in</button>
+</form>
+
+<!-- this is the link for the new users -->
+<a href=" {{ url_for("auth.register") }}>Create an account</a>

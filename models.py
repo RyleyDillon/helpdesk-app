@@ -1,3 +1,5 @@
+from flask_login import UserMixin
+
 from datetime import datetime
 
 from flask_sqlalchemy import SQLAlchemy
@@ -5,7 +7,7 @@ from flask_sqlalchemy import SQLAlchemy
 db = SQLAlchemy()
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     """A person who can log in to the help desk."""
 
     __tablename__ = "users"

@@ -1,0 +1,18 @@
+<!doctype html>
+<title> Help Desk</title>
+<h1> Help Desk</h1>
+
+<!-- Show any success or error messages -->
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<!-- Greeting message to the logged in users by name-->
+ <p>Welcome, {{current_user.name}}</p>
+
+ <!-- Asking for confimation before loging out the user-->
+<form method="post" action="{{ url_for('auth.logout') }}"
+        onsubmit="return confirm('Are you sure you want to log out?')">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Log out</button>
+</form>
