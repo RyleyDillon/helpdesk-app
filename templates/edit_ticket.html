@@ -1,0 +1,26 @@
+<!doctype html>
+<title>Edit Ticket</title>
+<h1>Edit Ticket</h1>
+
+<a href="{{ url_for("tickets.list_tickets")}}">Back to tickets</a>
+
+<!-- To show any error messages-->
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+
+    <!-- THe boxes start with the tickets saved details-->
+    <p><label>Title <input name="title" required maxlength="100" value="{{ request.form.get("title", ticket.title)}}"></label></p>
+    <p><label>Description <textarea name="description" required maxlength="500">{{ request.form.get("description", ticket.description) }}</textarea></label></p>
+
+    <p><label> Category <select name="category_id">{% for category in categories %} <option value= "{{category.id}}" {% if category.id == ticket.category_id %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></label></p>
+
+    <p><label>Priority <select name="priority">{% for priority in priorities %}<option {% if priority == ticket.priority %}selected{% endif %}>{{ priority }}</option>{% endfor %}</select> </label></p>
+
+    <p><label>Status <select name="status">{% for status in statuses %} <option {% if status == ticket.status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label></p>
+
+    <button type="submit">Save changes</button>
+</form>

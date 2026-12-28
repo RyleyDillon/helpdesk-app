@@ -13,7 +13,7 @@
 <!-- Show the table if theere are tickets, otherwise just show a message-->
 {% if tickets %}
 <table border="1">
-    <tr><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Raised by</th></tr>
+    <tr><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Raised by</th><th>Actions</th></tr>
     <!-- We need to have one row for each ticket-->
      {% for ticket in tickets %}
      <tr>
@@ -22,6 +22,7 @@
         <td>{{ ticket.priority }}</td>
         <td>{{ ticket.status }}</td>
         <td>{{ ticket.user.name }}</td>
+        <td><a href = "{{ url_for("tickets.edit_ticket", ticket_id=ticket.id) }}">Edit</a></td>
      </tr>
      {% endfor %}
 </table>

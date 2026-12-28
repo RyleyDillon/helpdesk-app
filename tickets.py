@@ -10,6 +10,7 @@ from models import Category, Ticket, db
 tickets = Blueprint("tickets", __name__)
 # Te only allowed priorities
 PRIORITIES = ["Low", "Medium", "High"]
+STATUSES = ["Open", "In Progress", "Resolved"]
 
 #Return an error message, or none if the details are valid
 def validate_ticket(title, description, priority, category):
@@ -54,3 +55,38 @@ def new_ticket():
 
     categories = Category.query.filter_by(is_active=True).order_by(Category.name).all()
     return render_template("new_ticket.html", categories=categories, priorities=PRIORITIES)
+
+#The numberin the addresssays which ticket to edit
+@tickets.route("/tickets/<int:ticket_id>/edit", methods=["GET", "POST"])
+@login_required
+#Updating the tickets that already exist
+def edit_ticket(ticket_id):
+    ticket = db.get_or_404(Ticket, ticket_id) # This will show "not found" if it doesnt exist
+
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        description = request.form.get("description", "").strip()
+        priority = request.form.get("priority", "")
+        status = request.form.get("status", "")
+        category_id = request.form.get("category_id", 0, type=int)
+        category = db.session.get(Category, category_id)
+
+        #Reuse the same checks as creating the ticket
+        error = validate_ticket(title, description, priority, category)
+        if not error and status not in STATUSES:
+            error = "Choose a valid status."
+
+        if error:
+            flash(error)
+        else:
+            ticket.title = title
+            ticket.description = description
+            ticket.priority = priority
+            ticket.status = status
+            ticket.category = category
+            db.session.commit() # This is to save any changes
+            flash("Ticket updated successfully")
+            return redirect(url_for("tickets.list_tickets"))
+        
+    categories = Category.query.filter_by(is_active=True).order_by(Category.name).all()
+    return render_template("edit_ticket.html", ticket=ticket, categories=categories, priorities=PRIORITIES, statuses=STATUSES)
