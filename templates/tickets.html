@@ -1,0 +1,30 @@
+<!doctype html>
+<title>Tickets</title>
+<h1>Tickets</h1>
+
+<a href="{{ url_for("home")}}"> Back to home</a>
+<p><a href="{{ url_for("tickets.new_ticket")}}">Raise a ticket</a></p>
+
+<!-- Show success messages-->
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<!-- Show the table if theere are tickets, otherwise just show a message-->
+{% if tickets %}
+<table border="1">
+    <tr><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Raised by</th></tr>
+    <!-- We need to have one row for each ticket-->
+     {% for ticket in tickets %}
+     <tr>
+        <td>{{ ticket.title }}</td>
+        <td>{{ ticket.category.name }}</td>
+        <td>{{ ticket.priority }}</td>
+        <td>{{ ticket.status }}</td>
+        <td>{{ ticket.user.name }}</td>
+     </tr>
+     {% endfor %}
+</table>
+{% else %}
+<p>There are no tickets yet.</p>
+{% endif %}

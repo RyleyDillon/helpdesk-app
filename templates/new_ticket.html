@@ -1,0 +1,24 @@
+<!doctype html>
+<title>New Ticket</title>
+<h1> Raise a ticket</h1>
+
+<a href="{{ url_for("tickets.list_tickets") }}">Back to tickets</a>
+
+<!-- Show any error messages-->
+ {% for message in get_flashed_messages() %}
+ <p>{{ message }}</p>
+ {% endfor %}
+
+ <form method="post">
+    <input type="hidden" name="csrf_token" value="{{csrf_token() }}">
+    
+    <!-- What was typed is then kept if there are any errors-->
+    <p><label>Title <input name="title" required maxlength="100" value="{{ request.form.get("title", "")}}"></label></p>
+    <p><label>Description <textarea name="description" required maxlength="500">{{ request.form.get("description", "")}}</textarea></label></p>
+
+    <!-- Drop down lists to stop any invalid choices-->
+    <p><label>Category<select name="category_id">{% for category in categories %}<option value="{{ category.id }}">{{ category.name }}</option>{% endfor %}</select></label></p>
+    <p><label>Priority<select name="priority">{% for priority in priorities %}<option>{{ priority}}</option>{% endfor %}</select></label></p>
+
+    <button type="submit">Create ticket</button>
+ </form>

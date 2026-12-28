@@ -7,6 +7,8 @@ from flask_wtf.csrf import CSRFProtect
 from auth import auth
 from models import User, db
 
+from tickets import tickets
+
 # need to create the app
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///helpdesk.db" # The databse file
@@ -14,6 +16,7 @@ app.config["SECRET_KEY"] = "dev-only-key" # to secure this before deploying
 db.init_app(app) # link the database to the app
 CSRFProtect(app) # this will help protect forms from fake submissions
 app.register_blueprint(auth)
+app.register_blueprint(tickets) # this is to add the ticket pages
 
 login_manager = LoginManager(app)
 login_manager.login_view = "auth.login"
