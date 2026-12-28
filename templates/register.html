@@ -1,0 +1,15 @@
+<!doctype html>
+<title>Register</title>
+<h1>Register</h1>
+
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p><label>Name <input name="name" required maxlength="80"></label></p>
+    <p><label>Email <input type="email" name="email" required maxlength="120"></label></p>
+    <p><label>Password <input type="password" name="password" required minlength="8"></label></p>
+    <button type="submit">Register</button>
+</form>
