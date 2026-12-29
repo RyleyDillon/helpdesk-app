@@ -6,6 +6,9 @@ from flask_login import current_user, login_required
 #This is for the tickets table
 from models import Category, Ticket, db
 
+# Admin required view from decorators
+from decorators import admin_required
+
 # Groups the ticket pages
 tickets = Blueprint("tickets", __name__)
 # Te only allowed priorities
@@ -90,3 +93,14 @@ def edit_ticket(ticket_id):
         
     categories = Category.query.filter_by(is_active=True).order_by(Category.name).all()
     return render_template("edit_ticket.html", ticket=ticket, categories=categories, priorities=PRIORITIES, statuses=STATUSES)
+
+@tickets.route("/tickets/<int:ticket_id>/delete", methods=["POST"])
+@login_required
+@admin_required # this stops regular users from having access
+#To delete the ticket
+def delete_ticket(ticket_id):
+    ticket = db.get_or_404(Ticket, ticket_id)
+    db.session.delete(ticket)
+    db.session.commit()
+    flash("Ticket deleted successfully")
+    return redirect(url_for("tickets.list_tickets"))
