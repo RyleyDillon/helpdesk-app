@@ -16,14 +16,14 @@ PRIORITIES = ["Low", "Medium", "High"]
 STATUSES = ["Open", "In Progress", "Resolved"]
 
 #Return an error message, or none if the details are valid
-def validate_ticket(title, description, priority, category):
+def validate_ticket(title, description, priority, category, current_id=None):
     if not title or len(title) > 100:
         return "Enter a title of up to 100 characters"
     if not description or len(description) > 500:
-        return "Ener a description of up to 500 characters"
+        return "Enter a description of up to 500 characters"
     if priority not in PRIORITIES:
         return "Choose a valid priority"
-    if category is None or not category.is_active:
+    if category is None or (not category.is_active and category.id != current_id):
         return "Choose a valid category"
     return None # This will only return when there are no problems identified
 
@@ -75,7 +75,7 @@ def edit_ticket(ticket_id):
         category = db.session.get(Category, category_id)
 
         #Reuse the same checks as creating the ticket
-        error = validate_ticket(title, description, priority, category)
+        error = validate_ticket(title, description, priority, category, ticket.category_id)
         if not error and status not in STATUSES:
             error = "Choose a valid status."
 
@@ -91,7 +91,7 @@ def edit_ticket(ticket_id):
             flash("Ticket updated successfully")
             return redirect(url_for("tickets.list_tickets"))
         
-    categories = Category.query.filter_by(is_active=True).order_by(Category.name).all()
+    categories = Category.query.filter(db.or_(Category.is_active, Category.id == ticket.category_id)).order_by(Category.name).all()
     return render_template("edit_ticket.html", ticket=ticket, categories=categories, priorities=PRIORITIES, statuses=STATUSES)
 
 @tickets.route("/tickets/<int:ticket_id>/delete", methods=["POST"])

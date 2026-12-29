@@ -1,6 +1,7 @@
 """This is the main file that will set up and run the help desk app"""
 
 import os
+import logging
 from flask import Flask, flash, redirect, render_template, request, url_for
 from flask_login import LoginManager, login_required
 from flask_wtf.csrf import CSRFError, CSRFProtect
@@ -13,6 +14,13 @@ from tickets import tickets
 from categories import categories
 
 from users import users
+
+#write messages to app.log and to teh terminal 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s: %(message)s",
+    handlers=[logging.FileHandler("app.log"), logging.StreamHandler()],
+)
 
 # need to create the app
 app = Flask(__name__)
@@ -50,6 +58,14 @@ def handle_csrf_error(error):
     app.logger.warning("CSRF eerror on %s: %s, request.path, error.description")
     flash("Your page expired. Please try again.")
     return redirect(url_for("home"))
+
+@app.errorhandler(403)
+@app.errorhandler(404)
+@app.errorhandler(500)
+def handle_error(error):
+    db.session.rollback()
+    app.logger.warning("% on %", error.name, request.path)
+    return render_template("error.html", error=error), error.code
 
 if __name__ == "__main__":
     app.run(debug=True)
