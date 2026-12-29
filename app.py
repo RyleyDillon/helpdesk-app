@@ -1,5 +1,6 @@
 """This is the main file that will set up and run the help desk app"""
 
+import os
 from flask import Flask, render_template
 from flask_login import LoginManager, login_required
 from flask_wtf.csrf import CSRFProtect
@@ -12,7 +13,8 @@ from tickets import tickets
 # need to create the app
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///helpdesk.db" # The databse file
-app.config["SECRET_KEY"] = "dev-only-key" # to secure this before deploying
+# The real key is set on Render; the fallback is only for my laptop
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-key")
 db.init_app(app) # link the database to the app
 CSRFProtect(app) # this will help protect forms from fake submissions
 app.register_blueprint(auth)
