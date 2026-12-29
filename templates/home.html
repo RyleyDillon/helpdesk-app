@@ -10,6 +10,7 @@
 <!-- Greeting message to the logged in users by name-->
  <p>Welcome, {{current_user.name}}</p>
  <p><a href="{{ url_for("tickets.list_tickets")}}">View tickets</a></p>
+ <p><a href="{{ url_for("categories.list_categories") }}">View categories</a></p>
 
  <!-- Asking for confimation before loging out the user-->
 <form method="post" action="{{ url_for('auth.logout') }}"

@@ -10,6 +10,10 @@ from models import User, db
 
 from tickets import tickets
 
+from categories import categories
+
+
+
 # need to create the app
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///helpdesk.db" # The databse file
@@ -19,6 +23,7 @@ db.init_app(app) # link the database to the app
 CSRFProtect(app) # this will help protect forms from fake submissions
 app.register_blueprint(auth)
 app.register_blueprint(tickets) # this is to add the ticket pages
+app.register_blueprint(categories) # this adds the category pages
 
 login_manager = LoginManager(app)
 login_manager.login_view = "auth.login"

@@ -1,0 +1,21 @@
+<!doctype html>
+<title>Category</title>
+<h1>{{ "Edit category" if category.id else "Add category" }}</h1>
+
+<a href="{{ url_for("categories.list_categories") }}">Back to categories</a>
+
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
+
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p><label>Name <input name="name" required maxlength="50" value="{{ request.form.get("name", category.name) }}"></label></p>
+    <p><label>Description <input name="description" required maxlength="255" value="{{ request.form.get("description", category.description) }}"></label></p>
+    {% set ticked = category.is_active %}
+    {% if request.method == "POST" %}
+        {% set ticked = "is_active" in request.form %}
+    {% endif %}
+    <p><label><input type="checkbox" name="is_active" {% if ticked %}checked{% endif %}>Active</label></p>
+    <button type="submit">Save</button>
+</form>
