@@ -29,6 +29,7 @@ Then open http://127.0.0.1:5000
 ## Demo accounts
 These are made-up accounts for testing  only.
 
-Role - Email - Password
-Admin - admin@example.com - Password123
-Regular - test@example.com - Password123
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | Password123 |
+| Regular | test@example.com | Password123 |
