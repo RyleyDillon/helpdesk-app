@@ -1,5 +1,9 @@
-<!doctype html>
-<title>Error</title>
-<h1>{{ error.name }}</h1>
-<p>Sorry, something went wrong with that request.</p>
-<a href="{{ url_for("home") }}">Back to home</a>
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <!-- the error,name will be passed in by teh error handlers in the app.py file-->
+    <h1>{{ error.name }}</h1>
+    <p>Sorry, something went wrong with that request.</p>
+    <a href="/">Back to home</a>
+{% endblock %}

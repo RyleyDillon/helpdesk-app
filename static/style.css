@@ -1,0 +1,21 @@
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f6f8; color: #222; }
+
+/* this is for the menu bar on the pages */
+nav {display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 14px 24px; background: #1f3a5f; color: white;}
+nav a { color: white;}
+nav form { margin-left: auto;}
+
+/* this is for the main content that is shown on the pages */
+main { max-width: 900px; margin: 24px auto; padding: 24px; background: white; }
+
+/* This is for all of thet ables */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; border: 1px solid #ccc; text-align: left;}
+th { background: #e8edf3;}
+td form { display: inline; margin-left: 8px;}
+
+/* this is for all of the forms and buttons */
+input:not([type="checkbox"]), select, textarea { display: block; width: 100%; max-width: 400px; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+button { padding: 8px 14px; border: 0; border-radius: 4px; background: #2563a8; color: white; cursor: pointer; }
+
+.message { padding: 10px; background: #fff4ce; border-left: 4px solid #d9a400;}
